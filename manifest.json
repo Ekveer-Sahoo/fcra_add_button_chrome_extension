@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "FCRA FC-4 Add Button Fix",
+  "version": "1.0.0",
+  "description": "Keeps the 'Add Detail of Activity/Project' button visible and clickable on the FCRA FC-4 form, even when a long list pushes or clips it out of view.",
+  "content_scripts": [
+    {
+      "matches": ["https://fcraonline.gov.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
