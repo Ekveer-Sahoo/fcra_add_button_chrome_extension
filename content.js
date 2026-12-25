@@ -30,32 +30,21 @@
     return !!(el.disabled || el.getAttribute("aria-disabled") === "true");
   }
 
-  // Walk up the DOM and strip any clipping (overflow/max-height) that could
-  // be hiding the button below a long list, and force the button itself to
-  // be visible, on top, and interactive.
+  // Walk up the DOM and make any container that cuts off its content
+  // scrollable, so the button below a long list can be reached without
+  // spilling the list over the sticky Previous / Save & Next bar.
   function unclip(el) {
     var node = el.parentElement;
-    var depth = 0;
-    while (node && depth < 15) {
-      var style = window.getComputedStyle(node);
-      if (style.overflow === "hidden" || style.overflowY === "hidden") {
-        node.style.setProperty("overflow", "visible", "important");
-        node.style.setProperty("overflow-y", "visible", "important");
-      }
-      if (style.maxHeight && style.maxHeight !== "none") {
-        node.style.setProperty("max-height", "none", "important");
+    while (node && node !== document.documentElement) {
+      var overflowY = window.getComputedStyle(node).overflowY;
+      if (
+        (overflowY === "hidden" || overflowY === "clip") &&
+        node.scrollHeight > node.clientHeight + 1
+      ) {
+        node.style.setProperty("overflow-y", "auto", "important");
       }
       node = node.parentElement;
-      depth++;
     }
-    el.style.setProperty("display", "inline-block", "important");
-    el.style.setProperty("visibility", "visible", "important");
-    el.style.setProperty("opacity", "1", "important");
-    el.style.setProperty("pointer-events", "auto", "important");
-    if (window.getComputedStyle(el).position === "static") {
-      el.style.setProperty("position", "relative", "important");
-    }
-    el.style.setProperty("z-index", "2147483647", "important");
   }
 
   function ensureFab(target) {
@@ -72,7 +61,7 @@
       fab.type = "button";
       Object.assign(fab.style, {
         position: "fixed",
-        bottom: "24px",
+        bottom: "88px",
         right: "24px",
         zIndex: "2147483647",
         padding: "12px 20px",
@@ -99,10 +88,15 @@
     }
 
     var disabled = isDisabled(target);
-    fab.textContent = disabled
+    var label = disabled
       ? "Add Activity/Project (waiting...)"
       : "+ Add Activity/Project";
-    fab.style.opacity = disabled ? "0.6" : "1";
+    // Only write on change: setting textContent is itself a DOM mutation, and
+    // doing it on every tick makes the observer below loop and freeze the tab.
+    if (fab.textContent !== label) {
+      fab.textContent = label;
+      fab.style.opacity = disabled ? "0.6" : "1";
+    }
   }
 
   function tick() {
@@ -111,8 +105,15 @@
     ensureFab(target);
   }
 
+  // Batch bursts of page updates into one tick.
+  var pending = false;
   var observer = new MutationObserver(function () {
-    tick();
+    if (pending) return;
+    pending = true;
+    setTimeout(function () {
+      pending = false;
+      tick();
+    }, 100);
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 

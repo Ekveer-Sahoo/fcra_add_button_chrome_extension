@@ -5,9 +5,8 @@ FC-4 form (`https://fcraonline.gov.in/fc-4`) when a long activity/project
 list pushes it off-screen or clips it out of view.
 
 What it does on that page:
-- Removes any `overflow: hidden` / `max-height` clipping on the button's
-  parent containers.
-- Forces the button to stay visible, on top, and clickable.
+- Makes any container that cuts the button off scrollable, so you can
+  scroll down to it.
 - Adds a floating "+ Add Activity/Project" button in the bottom-right
   corner that scrolls to and clicks the real button for you, as a backup
   if the layout fix alone doesn't do it.
