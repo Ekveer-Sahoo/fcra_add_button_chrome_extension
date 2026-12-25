@@ -1,3 +1,5 @@
+![FCRA Add Button: brings back the add activity button when a long FC-4 list hides it](docs/images/banner.png)
+
 # FCRA FC-4 Add Button Fix
 
 Fixes the "Click here to add Detail of Activity/Project" button on the FCRA
