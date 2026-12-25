@@ -13,15 +13,30 @@ What it does on that page:
   corner that scrolls to and clicks the real button for you, as a backup
   if the layout fix alone doesn't do it.
 
-## Install (Chrome, unpacked)
+## Install
+
+### 1. Download and unzip
+
+1. On this GitHub page, click the green **Code** button.
+2. Click **Download ZIP**.
+3. Unzip the downloaded file. You get a folder named
+   `fcra_add_button_chrome_extension-main`.
+
+<img src="docs/images/download-zip.png" alt="GitHub Code menu with Download ZIP highlighted at the bottom" width="440">
+
+Keep the unzipped folder somewhere permanent. Chrome loads the extension from
+it, so deleting or moving it breaks the extension.
+
+### 2. Load it in Chrome
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top-right toggle).
 3. Click **Load unpacked**.
-4. Select this folder (`fcra_add_button_chrome_extension`).
-5. Open `https://fcraonline.gov.in/fc-4` — the button should now be usable.
+4. Select the unzipped folder, the one that contains `manifest.json`.
+5. Open `https://fcraonline.gov.in/fc-4`, or refresh it if it is already open.
+   Save your work before refreshing.
 
 ## Sharing with others
 
-Zip this folder and send it. Recipients follow the same "Load unpacked"
-steps above. No Chrome Web Store listing is required.
+Send them the link to this page and have them follow the steps above. No
+Chrome Web Store listing is required.
